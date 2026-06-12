@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f2ed;
+  --foreground: #0b2d5a;
+  --brand-navy: #0b2d5a;
+  --brand-blue: #3c5f8a;
+  --brand-cream: #f4f2ed;
+  --brand-white: #ffffff;
+  --brand-line: rgba(11, 45, 90, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-white: var(--brand-white);
+  --color-brand-line: var(--brand-line);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+::selection {
+  background: rgba(60, 95, 138, 0.2);
+  color: var(--foreground);
+}
+
+@utility section-shell {
+  @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+}
+
+@utility section-eyebrow {
+  @apply text-sm font-medium tracking-[0.28em] text-brand-blue/72 uppercase;
+}
+
+@utility section-title {
+  @apply font-serif text-4xl leading-none text-brand-navy text-balance sm:text-5xl lg:text-6xl;
+}
+
+@utility btn-primary {
+  @apply inline-flex min-h-14 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold tracking-[0.16em] text-brand-navy uppercase transition-transform transition-colors hover:-translate-y-0.5 hover:bg-brand-cream;
+}
+
+@utility btn-secondary {
+  @apply inline-flex min-h-14 items-center justify-center rounded-full border border-white/28 bg-white/10 px-7 text-sm font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-sm transition-transform transition-colors hover:-translate-y-0.5 hover:bg-white/16;
 }
